@@ -4,218 +4,257 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>okicks: automation engineer</title>
-<meta name="description" content="252 hand-written automation tools that run PC setup and remote repair for a hospital network, plus source patches for Firefox, Mesa and KWin and a Linux fleet run with AI agents.">
-<meta property="og:title" content="okicks: I automate the work nobody has time for">
-<meta property="og:description" content="252 hand-written tools for a hospital network, source patches for Firefox, Mesa and KWin, and a Linux fleet run with AI agents.">
+<meta name="description" content="I cleared a 300-ticket hospital IT backlog by writing 252 automation tools by hand. I also patch Firefox, Mesa and KWin and run a Linux fleet with a team of AI agents.">
+<meta property="og:title" content="okicks: automation engineer">
+<meta property="og:description" content="252 hand-written automation tools for a hospital network, source patches for Firefox, Mesa and KWin, and a Linux fleet run with AI agents.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://okicks.github.io/">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0c0e12">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header class="wrap">
-  <a href="#top">okicks</a>
+<div class="bar"><div class="w">
+  <b><i>&gt;</i> okicks</b>
   <nav aria-label="Sections">
-    <a href="#work">Hospital automation</a>
-    <a href="#rewrite">Before and after</a>
-    <a href="#results">Results</a>
-    <a href="#patches">Source patches</a>
-    <a href="#fleet">Linux fleet</a>
-    <a href="#agents">AI agents</a>
-    <a href="#apps">Apps</a>
+    <a href="#work">Work</a>
+    <a href="#rewrite">Before / after</a>
+    <a href="#proof">Results</a>
+    <a href="#patches">Patches</a>
+    <a href="#systems">Systems</a>
+    <a href="#hire">Hire me</a>
   </nav>
-</header>
+</div></div>
 
-<main id="top" class="wrap">
-  <div class="hero">
-    <h1>I automate the work nobody has time for.</h1>
-    <p>By day I keep two hospital campuses running, and I hand-wrote the automation library that four regional support teams now use. At home I patch Firefox, Mesa and KWin at the source and lead a team of AI coding agents that runs my Linux PCs, servers and routers.</p>
+<main>
+<div class="w hero">
+  <div>
+    <p class="tag">Automation engineer · Windows fleets · Linux · AI agent teams</p>
+    <h1>300 open tickets. Six months later, <em>under 50.</em></h1>
+    <p>I did it by writing tools instead of repeating fixes: <strong>252 of them, by hand</strong>, now used by four support teams across a hospital network. After hours I fix Firefox, Mesa and KWin at the source.</p>
+    <div class="cta"><a class="btn go" href="#work">See the work</a><a class="btn" href="https://github.com/okicks">GitHub</a></div>
+  </div>
+  <div class="term" aria-label="What one run of my PC setup tool does">
+    <header><span></span><span></span><span></span><em>one setup run, replayed</em><button type="button">replay</button></header>
+    <ol>
+      <li class="cmd">computer-setup</li>
+      <li>admin rights taken</li>
+      <li>copied to local disk, restarted from there</li>
+      <li>maker and case type detected: laptop</li>
+      <li>BIOS reset, site settings applied</li>
+      <li>print drivers and power plan set</li>
+      <li>management client: 14 actions triggered</li>
+      <li data-slow="1">software installs: waited for each to finish</li>
+      <li>role read from directory group</li>
+      <li>laptop: VPN installed</li>
+      <li data-slow="1">maker's BIOS, firmware and driver updates</li>
+      <li>cleaned up, deleted itself</li>
+      <li class="end">restart. Nobody touched it.</li>
+    </ol>
+  </div>
+</div>
+
+<dl class="w nums">
+  <div><dt>252</dt><dd>automation tools, written by hand</dd></div>
+  <div><dt>22,438</dt><dd>lines of script behind them</dd></div>
+  <div><dt>4 <small>teams</small></dt><dd>across the hospital network use them</dd></div>
+  <div><dt>1<small>st</small></dt><dd>contractor to win the hospital's staff award</dd></div>
+</dl>
+
+<section id="work" class="w">
+  <div class="head">
+    <div><p class="tag">01 · At work</p><h2>I am the only engineer on site for two hospital campuses.</h2></div>
+    <p>One person cannot walk to every PC in two buildings. So each problem I met twice became a tool, and each tool was written so that any technician can run it without knowing how it works.</p>
+  </div>
+  <div class="cases">
+    <article class="case wide">
+      <span>CASE 01</span>
+      <h3>A blank PC becomes a finished one in a single run</h3>
+      <p>Setting up a hospital PC was a long checklist, and steps were missed. <b>I replaced the checklist with one tool</b> that works on every model we buy. A technician starts it and walks away.</p>
+      <ol class="flow">
+        <li><b>Protects itself</b>Copies itself to the local disk, so a network drop cannot stop it halfway.</li>
+        <li><b>Identifies</b>Reads the maker and case type and picks the path for a desktop, laptop or tablet.</li>
+        <li><b>Sets firmware</b>Applies BIOS settings from inside Windows, on HP and Lenovo.</li>
+        <li><b>Joins management</b>Fires 14 client actions, so policies arrive now and not hours later.</li>
+        <li><b>Installs by role</b>A shared kiosk loses Office. A laptop gets the VPN. A desktop does not.</li>
+        <li><b>Finishes</b>Runs the maker's updates silently, waits for them, restarts and deletes itself.</li>
+      </ol>
+      <ul class="chips"><li>Batch</li><li>PowerShell</li><li>CIM / WMI</li><li>SCCM client</li><li>HP and Lenovo BIOS</li><li>Active Directory groups</li></ul>
+    </article>
+    <article class="case">
+      <span>CASE 02</span>
+      <h3>Repairs from my desk, not the hallway</h3>
+      <p>Type a PC's tag and the tool checks that it is online and does the job remotely: <b>a full health report</b>, a reset of the software client that watches the remote log until it succeeds, a service restart, an uninstall.</p>
+      <p>For a client that is truly broken, one tool restarts the PC, strips the client and its certificates, reinstalls it and removes itself.</p>
+      <ul class="chips"><li>CIM over DCOM</li><li>Scheduled tasks</li><li>Remote log watch</li></ul>
+    </article>
+    <article class="case">
+      <span>CASE 03</span>
+      <h3>A framework, so the next tool takes minutes</h3>
+      <p>A script and a task go in a folder. <b>One installer puts them on any PC</b> and one uninstaller takes them off. On it I built nightly restarts, low-disk cleanup for payment terminals, status boards that open at startup, and a "call IT" prompt that gets louder until a lost PC is found.</p>
+      <ul class="chips"><li>Task Scheduler</li><li>Self-locating scripts</li><li>robocopy</li></ul>
+    </article>
+    <article class="case">
+      <span>CASE 04</span>
+      <h3>The signature pad that kept landing on the wrong port</h3>
+      <p>After a driver reinstall the pad moved to a serial port the clinical program never checks. My tool moves the port in the registry and <b>rewrites Windows' own bitmap of used ports, bit by bit</b>, so the system agrees. Then it rescans the device.</p>
+      <ul class="chips"><li>Registry</li><li>COM port database</li><li>Device rescan</li></ul>
+    </article>
+    <article class="case">
+      <span>CASE 05</span>
+      <h3>Boot media that works on new hardware</h3>
+      <p>New laptops crashed or had no network when started from the imaging stick. One tool <b>adds drivers to every image inside the boot and install files</b>. Another builds an ISO that starts on old and new firmware. A third makes the stick, and asks twice before it wipes a disk.</p>
+      <ul class="chips"><li>DISM</li><li>diskpart</li><li>WIM / ESD</li><li>BIOS + UEFI boot</li></ul>
+    </article>
+    <article class="case">
+      <span>CASE 06</span>
+      <h3>One uninstaller for any program</h3>
+      <p>Give it part of a name. It searches three registry locations, prefers the quiet uninstall command, and <b>works out the silent switch for four kinds of installer</b> by itself.</p>
+      <ul class="chips"><li>Registry search</li><li>MSI and EXE installers</li></ul>
+    </article>
+    <article class="case">
+      <span>CASE 07</span>
+      <h3>Moving a person to a new PC</h3>
+      <p>A multithreaded copy moves files, browser data and program settings between two PCs over the network. It shows a live log and <b>skips the folders that would break the profile</b>.</p>
+      <ul class="chips"><li>robocopy /MT</li><li>Live log window</li></ul>
+    </article>
+  </div>
+</section>
+
+<section id="rewrite" class="w">
+  <div class="head">
+    <div><p class="tag">02 · Before / after</p><h2>I inherited a folder of scripts. I left a library.</h2></div>
+    <p>I kept the originals next to my rewrites. These are the three changes that mattered most.</p>
+  </div>
+  <div class="vs">
+    <div class="pair">
+      <div><h3>Wait for the real thing</h3></div>
+      <div><h4>Inherited</h4><p>Sleep for a fixed time and hope the uninstall is done.</p><pre>start "" setup.exe /uninstall
+timeout /t 150</pre></div>
+      <div class="now"><h4>Mine</h4><p>Watch the process until it ends, then move on at once.</p><pre>:wait
+tasklist /fi "imagename eq setup.exe" | find /i "setup" &gt;nul
+if not errorlevel 1 (timeout /t 5 &gt;nul &amp; goto wait)</pre></div>
+    </div>
+    <div class="pair">
+      <div><h3>Get off a retired tool</h3></div>
+      <div><h4>Inherited</h4><p>Everything used WMIC, which Microsoft is removing from Windows.</p><pre>wmic /node:%tag% os get lastbootuptime</pre></div>
+      <div class="now"><h4>Mine</h4><p>15 tools ported to CIM before anything broke.</p><pre>$s = New-CimSession -ComputerName $tag
+(Get-CimInstance Win32_OperatingSystem
+   -CimSession $s).LastBootUpTime</pre></div>
+    </div>
+    <div class="pair">
+      <div><h3>No passwords in scripts</h3></div>
+      <div><h4>Inherited</h4><p>A shared account password sat in plain text in the file.</p></div>
+      <div class="now"><h4>Mine</h4><p>Stored encrypted. Decrypted only while the tool runs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="proof" class="w">
+  <div class="head">
+    <div><p class="tag">03 · Results</p><h2>What the hospital got.</h2></div>
+    <p>The tools are the method. These are the outcomes.</p>
+  </div>
+  <div class="proof">
+    <div><h3>A backlog cleared</h3><p>More than 300 open tickets when I started, fewer than 50 six months later. I fixed causes, not symptoms.</p></div>
+    <div><h3>Surgery days without IT delays</h3><p>Sole on-site support for a surgical hospital with computer-integrated operating rooms and robotic surgery, through its record day of 63 surgeries.</p></div>
+    <div><h3>Tools other teams picked up</h3><p>I wrote the library for my own two campuses. Four support teams across the network now use it.</p></div>
+    <div><h3>The escalation point on site</h3><p>Server, network and management teams call me when a problem needs hands and judgment in the building.</p></div>
+    <div><h3>Knowledge written down</h3><p>12 step-by-step guides, and I train the new technicians, so the work does not depend on me being there.</p></div>
+    <div><h3>Recognised by the people served</h3><p>First contractor to win the hospital's staff award. Praised by the division's president, and thanked in writing by 11 clinicians, managers and staff in one year.</p></div>
+  </div>
+</section>
+
+<section id="patches" class="w">
+  <div class="head">
+    <div><p class="tag">04 · After hours</p><h2>When software I use is broken, I read the source and fix it.</h2></div>
+    <p>My PCs build their software from source, so my fixes are real patches to C and C++ projects with millions of lines. Each one is applied again at every rebuild.</p>
+  </div>
+  <table>
+    <thead><tr><th>Project</th><th>What was wrong</th><th>What my patch does</th></tr></thead>
+    <tbody>
+      <tr><td>Mesa</td><td>With two graphics cards, the whole window was copied between them for every frame.</td><td>Copies only what changed. Load on the drawing card fell from <b>49% at 32 fps to 4% at 60 fps</b>.</td></tr>
+      <tr><td>Firefox</td><td>Video could not be decoded on the second card, so the processor did it all.</td><td>Reads frames back through one reused buffer. <b>5–12% CPU</b> for 1080p at 60 fps.</td></tr>
+      <tr><td>Firefox</td><td>Long video sessions leaked surfaces until the process ran out of open files.</td><td>I counted <b>15,719</b> leaked in one session. The patch keeps 16 spares and frees the rest.</td></tr>
+      <tr><td>Firefox</td><td>After a logout only one to five windows came back.</td><td>Every window that was open comes back.</td></tr>
+      <tr><td>KWin</td><td>Windows drawn on an Intel card were black on an NVIDIA desktop.</td><td>Falls back to a way of reading the picture that the NVIDIA driver accepts.</td></tr>
+      <tr><td>VLC</td><td>HDR films were almost black: brightness was read <b>10,000 times too high</b>.</td><td>Converts the units. The fix is one division, found by reading how two libraries count light.</td></tr>
+      <tr><td>VLC</td><td>Crashed on every AV1 file, and on start with fractional scaling.</td><td>Asks for a decoder the hardware supports, and stops claiming a display resource it does not own.</td></tr>
+      <tr><td>Gwenview</td><td>Annotating a large image opened a window bigger than the screen.</td><td>Opens at the viewer's size with the image fitted.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="systems" class="w">
+  <div class="head">
+    <div><p class="tag">05 · Systems I run</p><h2>The same habits at home, on a fleet I built myself.</h2></div>
+    <p>Test first, keep a way back, make it run without me. Home is where I try ideas before I would trust them anywhere else.</p>
+  </div>
+  <div class="sys">
+    <article>
+      <p class="tag">Linux fleet</p>
+      <h3>PCs that rebuild themselves overnight</h3>
+      <p>Gentoo on every PC, compiled for its own processor, with the compiling shared between machines.</p>
+      <ul>
+        <li><b>Tested first.</b> Startup, encryption and desktop changes go to a spare PC before any other.</li>
+        <li><b>Always a way back.</b> Each PC saves its system before an update and keeps the newest eight.</li>
+        <li><b>One installer.</b> Empty disk to finished PC. It checks the board, the disk's serial number and a typed word before it wipes.</li>
+      </ul>
+    </article>
+    <article>
+      <p class="tag">AI agent team</p>
+      <h3>Two AI coding agents, working to my rules</h3>
+      <p>I decide what gets built, write the rules and review what ships. I built the controls that make that safe to leave running.</p>
+      <ul>
+        <li><b>Guards.</b> A program checks every command before it runs. Secrets and a PC in use are off limits.</li>
+        <li><b>Runaway watch.</b> Every five minutes a script looks for loops and stalls and blocks the work that shows them.</li>
+        <li><b>Visible.</b> A desktop panel shows every job, its finish time and what is waiting for me.</li>
+      </ul>
+    </article>
+    <article>
+      <p class="tag">Network</p>
+      <h3>Routers that repair themselves</h3>
+      <p>Three routers on my own OpenWrt build, with small programs that act when something stops answering.</p>
+      <ul>
+        <li><b>DNS.</b> Tested every 10 seconds. Three failures switch to a backup, three good answers switch back.</li>
+        <li><b>VPN.</b> Checked every 20 seconds and moved when it fails. No tunnel means no internet, so nothing leaks.</li>
+        <li><b>Undo.</b> A risky change starts a timer. If nobody confirms the network works, it reverts itself.</li>
+      </ul>
+    </article>
   </div>
 
-  <dl class="stats">
-    <div><dt>252</dt><dd>automation tools written by hand, 22,438 lines</dd></div>
-    <div><dt>300+ → under 50</dt><dd>open tickets, in my first six months</dd></div>
-    <div><dt>4 teams</dt><dd>across a hospital network run my tools</dd></div>
-    <div><dt>1st</dt><dd>contractor to win the hospital&#39;s staff award</dd></div>
-  </dl>
-
-  <section id="work">
-    <h2>One run turns a blank PC into a finished one</h2>
-    <p>A new hospital PC used to need a long checklist, and steps were skipped. I wrote one tool that does the whole list by itself, on every model we own. A technician starts it and walks away. Employer details are removed here; the techniques are real.</p>
-    <ol class="steps">
-      <li><h3>Protect itself</h3><p>It checks the file server, copies itself to the local disk and restarts from there, so a network drop cannot stop it halfway.</p></li>
-      <li><h3>Identify</h3><p>It reads the maker and the case type, then takes the right path for a desktop, a laptop, a 2-in-1 or a tablet.</p></li>
-      <li><h3>Set the firmware</h3><p>It resets the BIOS and applies our settings from inside Windows, on HP and Lenovo, with the BIOS password decrypted only at run time.</p></li>
-      <li><h3>Join management</h3><p>It fires 14 client actions so the PC pulls its policies now instead of hours later.</p></li>
-      <li><h3>Install by role</h3><p>It reads the PC&#39;s directory group. A shared kiosk loses Office and gets web Teams. A laptop gets the VPN. A desktop does not.</p></li>
-      <li><h3>Update and clean up</h3><p>It runs the maker&#39;s driver, firmware and BIOS updates silently, waits for them, restarts the PC and deletes itself.</p></li>
-    </ol>
-    <div class="code">
-      <div>
-        <h3>Talking to the management client directly</h3>
-      <p>Instead of clicking through a control panel, the tools call the management client&#39;s own interface. The same call works on the PC in front of you or on one across the campus.</p>
-      </div>
-      <pre tabindex="0" aria-label="Example from a remote tool"><code><span class="a">:: ask a remote PC to re-evaluate its policies, without a desk visit</span><span>powershell -NoProfile -Command "$o = New-CimSessionOption -Protocol Dcom;</span><span>  $s = New-CimSession -ComputerName %tag% -SessionOption $o;</span><span>  Invoke-CimMethod -CimSession $s -Namespace root\ccm</span><span>    -ClassName SMS_Client</span><span>    -MethodName TriggerSchedule</span><span>    -Arguments @{sScheduleID='{00000000-0000-0000-0000-000000000021}'}"</span></code></pre>
-    </div>
-  </section>
-
-  <section id="remote">
-    <h2>Repairs without walking to the PC</h2>
-    <p>Two campuses and one on-site engineer means every avoided walk matters. Each tool asks for a PC&#39;s tag, checks that it is online, and does the job from my desk.</p>
-    <div class="cols">
-      <div><h3>A full report in one step</h3><p>Type, system version, last restart, memory, disk space, who is signed in, printers, installed programs and running processes of a remote PC, written to one text file.</p></div>
-      <div><h3>Software Center repair</h3><p>Resets the management client remotely and watches its log until it reports success. For a broken client, a second tool restarts the PC, removes the client and its certificates, reinstalls it and removes itself.</p></div>
-      <div><h3>A framework for scheduled jobs</h3><p>One folder holds a script and a task. Install and uninstall tools find the files by themselves and place them on any PC. It runs nightly restarts, low-disk log cleanup on payment terminals and status boards that open at startup.</p></div>
-      <div><h3>Finding a lost PC</h3><p>When a PC is on the network but nobody knows where it is, a job on it asks whoever is there to call IT. It starts as a message, then beeps, then beeps longer, until someone calls.</p></div>
-      <div><h3>Moving a person to a new PC</h3><p>A multithreaded copy moves a user&#39;s files, browser data and app settings between two PCs over the network, shows a live log, and skips the folders that break a profile.</p></div>
-      <div><h3>One uninstaller for everything</h3><p>Give it part of a program&#39;s name. It searches three registry locations, prefers the quiet uninstall command, and works out the right silent switch for four kinds of installer.</p></div>
-    </div>
-  </section>
-
-  <section id="hardware">
-    <h2>Hardware problems solved in code</h2>
-    <ul class="fixes">
-      <li><h3>Signature pads</h3><p>After a driver reinstall the pad landed on the wrong serial port, and the clinical program only looks at one port.</p><p>My tool moves the port in the registry and also rewrites the system&#39;s bitmap of used ports, bit by bit, so Windows agrees. Then it rescans the device.</p></li>
-      <li><h3>Boot media</h3><p>New laptops hit a blue screen or had no network when started from our imaging stick.</p><p>A tool mounts every image inside the boot and install files, adds storage, touchpad and dock drivers, and saves them. Another builds an ISO that boots on old and new firmware.</p></li>
-      <li><h3>USB sticks</h3><p>Making a boot stick by hand risks wiping the wrong disk.</p><p>The tool lists the disks, asks for the number, shows the choice, asks again, cleans the label you type and writes its own partitioning script.</p></li>
-      <li><h3>Firmware settings</h3><p>Changing one BIOS setting meant a restart and a walk through setup menus.</p><p>25 small tools each change one setting from inside Windows: power after an outage, boot order, wake on lid, wireless lock.</p></li>
-      <li><h3>Scanners</h3><p>Reinstalling a document scanner driver took four uninstalls and prompted the user to restart in the middle.</p><p>One tool stops the scanner programs, holds off the restart prompt, removes all four parts, reinstalls and restores the scan profiles. A second version runs from a stick with no network.</p></li>
-    </ul>
-  </section>
-
-  <section id="rewrite">
-    <h2>What I inherited, and what I left</h2>
-    <p>I kept the original scripts next to my rewrites, so the difference can be read line by line.</p>
-    <ul class="fixes">
-      <li><h3>Waiting</h3><p>The old repair script slept for 150 seconds and hoped the uninstall had finished.</p><p>Mine watches the process until it ends, counts retries on folders that will not delete, and tells the technician when something is stuck.</p></li>
-      <li><h3>Passwords</h3><p>Old scripts held a shared account password in plain text.</p><p>Mine keep it encrypted and decrypt it only while the tool runs.</p></li>
-      <li><h3>A retired tool</h3><p>Everything was built on WMIC, which Microsoft is removing from Windows.</p><p>I ported 15 tools to CIM and PowerShell before it broke anything, and kept the old versions for reference.</p></li>
-      <li><h3>Where it lives</h3><p>Scripts were copied from one technician&#39;s PC.</p><p>One shared library. Each tool asks for admin rights by itself, checks the network, runs from the local disk and removes itself when done.</p></li>
-    </ul>
-  </section>
-
-  <section id="results">
-    <h2>What it added up to</h2>
-    <div class="cols">
-      <div><h3>A backlog cleared</h3><p>I started with more than 300 open tickets. Six months later there were fewer than 50, because I fixed causes instead of closing symptoms.</p></div>
-      <div><h3>Two campuses, one engineer</h3><p>Sole on-site support for two hospital campuses, including a surgical hospital with computer-integrated operating rooms and robotic surgery, through a record day of 63 surgeries.</p></div>
-      <div><h3>The last stop on site</h3><p>The server, network and management teams call me when a problem needs hands and judgment in the building. I train new technicians and wrote 12 step-by-step guides.</p></div>
-      <div><h3>Recognised for it</h3><p>First contractor to win the hospital&#39;s staff award. Praised by the division&#39;s president, and thanked in writing by 11 clinicians, managers and staff in one year.</p></div>
-    </div>
-  </section>
-
-  <h2 class="part" id="home">On my own time</h2>
-  <p class="lede">I run Linux on my own PCs, servers and routers. When a program I depend on breaks, I patch its source.</p>
-
-  <div class="demo">
-    <div class="panes">
-      <figure>
-        <canvas id="whole" role="img" aria-label="A window that is copied in full on every frame"></canvas>
-        <figcaption><b>Before: the whole window</b><output id="whole-out" aria-live="off"></output></figcaption>
-      </figure>
-      <figure>
-        <canvas id="part" role="img" aria-label="The same window, where only the changed parts are copied"></canvas>
-        <figcaption><b>After: only what changed</b><output id="part-out" aria-live="off"></output></figcaption>
-      </figure>
-    </div>
-    <div class="under">
-      <p>On my desktop one graphics card draws Firefox and another shows it, so every frame has to cross between them. Mesa, the Linux graphics library, copied the full window each time. My patch copies only the changed parts. For a small change in a full-HD window, load on the drawing card went from <strong>49% at 32 fps to 4% at 60 fps</strong>. This is a slowed-down simulation: move your pointer over a window to change more of it.</p>
-      <button id="toggle" type="button">Pause</button>
+  <div class="note">
+    <h3>I tested 654 trading rules. Then I proved they did not work.</h3>
+    <div>
+      <p>199 of them beat an S&amp;P 500 fund on paper. So I asked how often luck alone would produce a winner as good as my best one. <b>The answer was 98.7% of the time.</b></p>
+      <p>I kept that result. I would rather have a test that can say no than a chart that looks good.</p>
     </div>
   </div>
+</section>
 
-
-  <section id="patches">
-    <h2>Patches for programs everyone uses</h2>
-    <p>Each fix is a source patch that is applied again whenever the program is rebuilt, so it survives updates. These are some of my own.</p>
-    <ul class="fixes">
-      <li><h3>Firefox</h3><p>Video could not be decoded on a second graphics card, so the processor did all the work.</p><p>Frames are now read back through one reused buffer. The media process uses <strong>5–12% CPU</strong> for 1080p at 60 fps.</p></li>
-      <li><h3>Firefox</h3><p>Long VP9 and AV1 sessions leaked video surfaces until the media process ran out of open files.</p><p>I counted <strong>15,719</strong> of them in one session. The patch keeps the 16 newest spares and frees the rest.</p></li>
-      <li><h3>Firefox</h3><p>After a logout it brought back five windows at most, and sometimes only one.</p><p>Every window closed on the way to quitting comes back.</p></li>
-      <li><h3>KWin</h3><p>Windows drawn on an Intel card were black when an NVIDIA card ran the desktop.</p><p>When the normal way of reading the picture fails, KWin tries one the NVIDIA driver accepts.</p></li>
-      <li><h3>VLC</h3><p>It crashed on every AV1 file when FFmpeg preferred a software-only decoder.</p><p>VLC now asks for a decoder that supports the hardware, and falls back cleanly if there is none.</p></li>
-      <li><h3>VLC</h3><p>It crashed when a video started on a desktop with fractional scaling.</p><p>The interface no longer claims a display resource that belongs to the video output.</p></li>
-      <li><h3>Gwenview</h3><p>Annotating a large image opened a window bigger than the screen.</p><p>It opens at the size of the viewer, with the image fitted to it.</p></li>
-    </ul>
-    <div class="code">
-      <div>
-        <h3>Why HDR films were almost black</h3>
-        <p>HDR films say how bright the studio's screen was. VLC stores that as whole numbers, in units of 1/10,000 nit, but passed them on without converting. A film made for 0.005 to 1,000 nits was read as 50 to 10,000,000.</p>
-        <p>On a normal screen, everything below 50 nits turned black. The fix is a division.</p>
-      </div>
-      <pre tabindex="0" aria-label="Part of the VLC patch"><code><span>  .hdr = {</span><span class="d">-     .min_luma = fmt-&gt;mastering.min_luminance,</span><span class="d">-     .max_luma = fmt-&gt;mastering.max_luminance,</span><span class="a">+     .min_luma = fmt-&gt;mastering.min_luminance / 10000.0f,</span><span class="a">+     .max_luma = fmt-&gt;mastering.max_luminance / 10000.0f,</span><span>      .max_cll  = fmt-&gt;lighting.MaxCLL,</span></code></pre>
-    </div>
-  </section>
-
-  <section id="fleet">
-    <h2>PCs built from source every night</h2>
-    <p>My PCs run Gentoo, which compiles its software instead of downloading it ready-made. That makes the patches above possible, but compiling takes hours. So the work happens overnight, away from whoever is using the PC.</p>
-    <ol class="steps">
-      <li><h3>Build</h3><p>Each desktop PC gets its own packages, tuned to its processor. Compiling is shared between machines.</p></li>
-      <li><h3>Test</h3><p>Risky changes, such as startup, encryption and desktop changes, go to a spare PC first.</p></li>
-      <li><h3>Snapshot</h3><p>Before it updates, each PC saves its current system. The newest eight are kept.</p></li>
-      <li><h3>Update</h3><p>PCs check for a new build every hour from early morning to late evening. A failed update is tried again the next hour.</p></li>
-    </ol>
-    <div class="cols">
-      <div><h3>One installer for every machine</h3><p>It turns an empty disk into a finished PC. What differs between machines is kept as data, so nobody has to remember how one was set up.</p></div>
-      <div><h3>It checks before it wipes</h3><p>The installer confirms the board, the disk's serial number and a typed word first. If a final check fails, it says not to restart.</p></div>
-    </div>
-  </section>
-
-  <section id="agents">
-    <h2>AI agents with room to work and firm limits</h2>
-    <p>Two AI coding agents from different companies help run all of this. I decide what gets built, set the rules and review what ships. The hard part was making that safe to leave running.</p>
-    <div class="cols">
-      <div><h3>Guards on every action</h3><p>A small program checks each command before it runs. Secrets, startup files and a PC someone is using are off limits.</p></div>
-      <div><h3>A shared mailbox</h3><p>Agents and scripts leave each other questions and notes as plain files. No AI model decides where the mail goes.</p></div>
-      <div><h3>A watch for runaways</h3><p>Every five minutes a script looks for loops, stalls, repeats and sudden heavy use, and blocks the work that shows them.</p></div>
-      <div><h3>Progress on the desktop</h3><p>A panel I can see from any PC shows each running job, when it should finish, and what is waiting for me.</p></div>
-    </div>
-  </section>
-
-  <section id="network">
-    <h2>A home network that repairs itself</h2>
-    <p>Three routers run my own build of OpenWrt, with small programs that act when something stops answering.</p>
-    <div class="cols">
-      <div><h3>Name lookups</h3><p>The router tests the ad-blocking DNS server every 10 seconds. After three failures it switches to a public one, and it switches back after three good answers.</p></div>
-      <div><h3>VPN tunnels</h3><p>Each tunnel is checked every 20 seconds and moves to another server when it fails. With no tunnel, its Wi-Fi has no internet, so nothing leaks out.</p></div>
-      <div><h3>Changes that undo themselves</h3><p>Before a risky change, the router saves its settings and starts a timer. If nobody confirms that the network still works, it goes back on its own.</p></div>
-      <div><h3>Upgrades rehearsed first</h3><p>Before an upgrade, a router's saved settings are restored on a virtual copy of it.</p></div>
-    </div>
-  </section>
-
-  <section id="apps">
-    <h2>Apps and smaller tools</h2>
-    <div class="cols">
-      <div><h3>Inventory system</h3><p>Stock tracking across several sites, with barcode scanning, three levels of access and a history of every change. It also writes a spreadsheet copy to use during an outage. Flutter and ASP.NET Core.</p></div>
-      <div><h3>Discord link bot</h3><p>Replies to social media links with a version that shows a proper preview. It checks what Discord displays and tries another service if the preview is missing. Python.</p></div>
-      <div><h3>Stream volume for Firefox</h3><p>An extension that remembers the volume for each streamer on Twitch, Kick and YouTube Live, and puts it back when the site changes it.</p></div>
-      <div><h3>Where I started</h3><p>Between 2019 and 2020 I built full web apps in C#, ASP.NET, TypeScript and Angular, including a food ordering site and a note-taking app.</p></div>
-    </div>
-  </section>
-
-  <section id="research">
-    <h2>I tried to beat the market. I didn't.</h2>
-    <div class="study">
-      <div>
-        <p>I tested 654 trading rules against simply holding an S&amp;P 500 fund, with trading costs included. In the years I searched, 199 of them earned more.</p>
-        <p>Then I compared each rule with the fund at the same level of risk, and asked how often pure luck would produce a winner as good as the best one. The answer was 98.7% of the time.</p>
-        <p>I kept the result as it was. A test that can say no is worth more than a chart that looks good.</p>
-      </div>
-      <dl class="bars">
-        <div><dt>Rules tested <b>654</b></dt><dd><i style="width:100%"></i></dd></div>
-        <div><dt>Earned more than the fund <b>199</b></dt><dd><i style="width:30.4%"></i></dd></div>
-        <div class="hot"><dt>Still ahead at the same risk <b>117</b></dt><dd><i style="width:17.9%"></i></dd></div>
-      </dl>
-    </div>
-  </section>
+<section class="w">
+  <div class="head">
+    <div><p class="tag">06 · Also built</p><h2>Apps.</h2></div>
+    <p>B.S. in Computer Science. I started in full web development and still build when a tool should be an app.</p>
+  </div>
+  <div class="small">
+    <div><h3>Inventory system</h3><p>Stock across several sites with barcode scanning, three access levels and a history of every change. Flutter and ASP.NET Core.</p></div>
+    <div><h3>Discord link bot</h3><p>Replaces social media links with ones that preview properly, and checks that the preview really shows. Python.</p></div>
+    <div><h3>Firefox extension</h3><p>Remembers the volume for each streamer on three live video sites and puts it back when the site changes it.</p></div>
+    <div><h3>Web apps</h3><p>A food ordering site and a note-taking app in C#, ASP.NET, TypeScript and Angular.</p></div>
+  </div>
+</section>
 </main>
 
-<footer class="wrap">
-  <p>Work code belongs to my employer and home code describes my house, so neither is public. I am glad to walk through any of it. The rest of my profile is on <a href="https://github.com/okicks">GitHub</a>.</p>
-</footer>
-<script type="module" src="assets/demo.js"></script>
+<footer id="hire" class="close"><div class="w">
+  <h2>Give me the problem your team has stopped noticing.</h2>
+  <div>
+    <p>I find the cause, write the tool, document it and hand it to the team. The 252 tools above came from doing exactly that.</p>
+    <p>Work code belongs to my employer, so it is not public. I am glad to walk through any of it. Reach me on <a href="https://github.com/okicks">GitHub</a>.</p>
+  </div>
+</div></footer>
+<script type="module" src="assets/run.js"></script>
 </body>
 </html>
