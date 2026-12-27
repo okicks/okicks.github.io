@@ -3,21 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Under construction</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif;
-         background: light-dark(#f6f5f2, #17181a); color: light-dark(#222, #eee); }
-  main { padding: 2rem; text-align: center; }
-  h1 { margin: 0 0 .5rem; font-size: clamp(1.8rem, 6vw, 3rem); }
-  p { margin: 0; opacity: .75; }
-</style>
+<title>okicks: projects</title>
+<meta name="description" content="Source patches for Firefox, KWin, Mesa and VLC, a set of PCs built from source every night, and the system that lets AI agents help run it.">
+<meta property="og:title" content="okicks: when something breaks, I patch the source">
+<meta property="og:description" content="Patches for Firefox, KWin, Mesa and VLC, PCs built from source every night, and AI agents with guard rails.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://okicks.github.io/">
+<meta property="og:image" content="https://okicks.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<main>
-<h1>Under construction</h1>
-<p>This site is being rebuilt. Check back later.</p>
+<header class="wrap">
+  <a href="#top">okicks</a>
+  <nav aria-label="Projects">
+    <a href="#patches">Patches</a>
+    <a href="#fleet">PCs from source</a>
+    <a href="#agents">AI agents</a>
+    <a href="#network">Network</a>
+    <a href="#research">Market study</a>
+    <a href="#apps">Apps</a>
+  </nav>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <h1>When something breaks, I patch the source.</h1>
+    <p>I run Linux on my own PCs, servers and routers. This is what I have built to keep them fast, repair the programs they depend on, and let AI agents help without breaking anything.</p>
+  </div>
+
+  <div class="demo">
+    <div class="panes">
+      <figure>
+        <canvas id="whole" role="img" aria-label="A window that is copied in full on every frame"></canvas>
+        <figcaption><b>Before: the whole window</b><output id="whole-out" aria-live="off"></output></figcaption>
+      </figure>
+      <figure>
+        <canvas id="part" role="img" aria-label="The same window, where only the changed parts are copied"></canvas>
+        <figcaption><b>After: only what changed</b><output id="part-out" aria-live="off"></output></figcaption>
+      </figure>
+    </div>
+    <div class="under">
+      <p>On my desktop one graphics card draws Firefox and another shows it, so every frame has to cross between them. Mesa, the Linux graphics library, copied the full window each time. My patch copies only the changed parts. For a small change in a full-HD window, load on the drawing card went from <strong>49% at 32 fps to 4% at 60 fps</strong>. This is a slowed-down simulation: move your pointer over a window to change more of it.</p>
+      <button id="toggle" type="button">Pause</button>
+    </div>
+  </div>
+
+  <section id="patches">
+    <h2>Patches for programs everyone uses</h2>
+    <p>Each fix is a source patch that is applied again whenever the program is rebuilt, so it survives updates. These are some of my own.</p>
+    <ul class="fixes">
+      <li><h3>Firefox</h3><p>Video could not be decoded on a second graphics card, so the processor did all the work.</p><p>Frames are now read back through one reused buffer. The media process uses <strong>5–12% CPU</strong> for 1080p at 60 fps.</p></li>
+      <li><h3>Firefox</h3><p>Long VP9 and AV1 sessions leaked video surfaces until the media process ran out of open files.</p><p>I counted <strong>15,719</strong> of them in one session. The patch keeps the 16 newest spares and frees the rest.</p></li>
+      <li><h3>Firefox</h3><p>After a logout it brought back five windows at most, and sometimes only one.</p><p>Every window closed on the way to quitting comes back.</p></li>
+      <li><h3>KWin</h3><p>Windows drawn on an Intel card were black when an NVIDIA card ran the desktop.</p><p>When the normal way of reading the picture fails, KWin tries one the NVIDIA driver accepts.</p></li>
+      <li><h3>VLC</h3><p>It crashed on every AV1 file when FFmpeg preferred a software-only decoder.</p><p>VLC now asks for a decoder that supports the hardware, and falls back cleanly if there is none.</p></li>
+      <li><h3>VLC</h3><p>It crashed when a video started on a desktop with fractional scaling.</p><p>The interface no longer claims a display resource that belongs to the video output.</p></li>
+      <li><h3>Gwenview</h3><p>Annotating a large image opened a window bigger than the screen.</p><p>It opens at the size of the viewer, with the image fitted to it.</p></li>
+    </ul>
+    <div class="code">
+      <div>
+        <h3>Why HDR films were almost black</h3>
+        <p>HDR films say how bright the studio's screen was. VLC stores that as whole numbers, in units of 1/10,000 nit, but passed them on without converting. A film made for 0.005 to 1,000 nits was read as 50 to 10,000,000.</p>
+        <p>On a normal screen, everything below 50 nits turned black. The fix is a division.</p>
+      </div>
+      <pre tabindex="0" aria-label="Part of the VLC patch"><code><span>  .hdr = {</span><span class="d">-     .min_luma = fmt-&gt;mastering.min_luminance,</span><span class="d">-     .max_luma = fmt-&gt;mastering.max_luminance,</span><span class="a">+     .min_luma = fmt-&gt;mastering.min_luminance / 10000.0f,</span><span class="a">+     .max_luma = fmt-&gt;mastering.max_luminance / 10000.0f,</span><span>      .max_cll  = fmt-&gt;lighting.MaxCLL,</span></code></pre>
+    </div>
+  </section>
+
+  <section id="fleet">
+    <h2>PCs built from source every night</h2>
+    <p>My PCs run Gentoo, which compiles its software instead of downloading it ready-made. That makes the patches above possible, but compiling takes hours. So the work happens overnight, away from whoever is using the PC.</p>
+    <ol class="steps">
+      <li><h3>Build</h3><p>Each desktop PC gets its own packages, tuned to its processor. Compiling is shared between machines.</p></li>
+      <li><h3>Test</h3><p>Risky changes, such as startup, encryption and desktop changes, go to a spare PC first.</p></li>
+      <li><h3>Snapshot</h3><p>Before it updates, each PC saves its current system. The newest eight are kept.</p></li>
+      <li><h3>Update</h3><p>PCs check for a new build every hour from early morning to late evening. A failed update is tried again the next hour.</p></li>
+    </ol>
+    <div class="cols">
+      <div><h3>One installer for every machine</h3><p>It turns an empty disk into a finished PC. What differs between machines is kept as data, so nobody has to remember how one was set up.</p></div>
+      <div><h3>It checks before it wipes</h3><p>The installer confirms the board, the disk's serial number and a typed word first. If a final check fails, it says not to restart.</p></div>
+    </div>
+  </section>
+
+  <section id="agents">
+    <h2>AI agents with room to work and firm limits</h2>
+    <p>Two AI coding agents from different companies help run all of this. I decide what gets built and set the rules. They do much of the coding, testing and upkeep. The hard part was making that safe to leave running.</p>
+    <div class="cols">
+      <div><h3>Guards on every action</h3><p>A small program checks each command before it runs. Secrets, startup files and a PC someone is using are off limits.</p></div>
+      <div><h3>A shared mailbox</h3><p>Agents and scripts leave each other questions and notes as plain files. No AI model decides where the mail goes.</p></div>
+      <div><h3>A watch for runaways</h3><p>Every five minutes a script looks for loops, stalls, repeats and sudden heavy use, and blocks the work that shows them.</p></div>
+      <div><h3>Progress on the desktop</h3><p>A panel I can see from any PC shows each running job, when it should finish, and what is waiting for me.</p></div>
+    </div>
+  </section>
+
+  <section id="network">
+    <h2>A home network that repairs itself</h2>
+    <p>Three routers run my own build of OpenWrt, with small programs that act when something stops answering.</p>
+    <div class="cols">
+      <div><h3>Name lookups</h3><p>The router tests the ad-blocking DNS server every 10 seconds. After three failures it switches to a public one, and it switches back after three good answers.</p></div>
+      <div><h3>VPN tunnels</h3><p>Each tunnel is checked every 20 seconds and moves to another server when it fails. With no tunnel, its Wi-Fi has no internet, so nothing leaks out.</p></div>
+      <div><h3>Changes that undo themselves</h3><p>Before a risky change, the router saves its settings and starts a timer. If nobody confirms that the network still works, it goes back on its own.</p></div>
+      <div><h3>Upgrades rehearsed first</h3><p>Before an upgrade, a router's saved settings are restored on a virtual copy of it.</p></div>
+    </div>
+  </section>
+
+  <section id="research">
+    <h2>I tried to beat the market. I didn't.</h2>
+    <div class="study">
+      <div>
+        <p>I tested 654 trading rules against simply holding an S&amp;P 500 fund, with trading costs included. In the years I searched, 199 of them earned more.</p>
+        <p>Then I compared each rule with the fund at the same level of risk, and asked how often pure luck would produce a winner as good as the best one. The answer was 98.7% of the time.</p>
+        <p>I kept the result as it was. A test that can say no is worth more than a chart that looks good.</p>
+      </div>
+      <dl class="bars">
+        <div><dt>Rules tested <b>654</b></dt><dd><i style="width:100%"></i></dd></div>
+        <div><dt>Earned more than the fund <b>199</b></dt><dd><i style="width:30.4%"></i></dd></div>
+        <div class="hot"><dt>Still ahead at the same risk <b>117</b></dt><dd><i style="width:17.9%"></i></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="apps">
+    <h2>Apps and smaller tools</h2>
+    <div class="cols">
+      <div><h3>Inventory system</h3><p>Stock tracking across several sites, with barcode scanning, three levels of access and a history of every change. It also writes a spreadsheet copy to use during an outage. Flutter and ASP.NET Core.</p></div>
+      <div><h3>Discord link bot</h3><p>Replies to social media links with a version that shows a proper preview. It checks what Discord displays and tries another service if the preview is missing. Python.</p></div>
+      <div><h3>Stream volume for Firefox</h3><p>An extension that remembers the volume for each streamer on Twitch, Kick and YouTube Live, and puts it back when the site changes it.</p></div>
+      <div><h3>Where I started</h3><p>Between 2019 and 2020 I built full web apps in C#, ASP.NET, TypeScript and Angular, including a food ordering site and a note-taking app.</p></div>
+    </div>
+  </section>
 </main>
+
+<footer class="wrap">
+  <p>Most of this code is private because it describes my home. The rest of my profile is on <a href="https://github.com/okicks">GitHub</a>.</p>
+</footer>
+<script type="module" src="assets/demo.js"></script>
 </body>
 </html>
