@@ -75,3 +75,11 @@ footer p { margin: 0; }
 }
 @media (max-width: 38rem) { .panes, .steps, .cols { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1px; margin: 0 0 3.5rem; background: var(--line); border: 1px solid var(--line); }
+.stats div { background: var(--panel); padding: 1.1rem 1.2rem; }
+.stats dt { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; color: var(--hot); line-height: 1.1; text-wrap: balance; }
+.stats dd { margin: .35rem 0 0; color: var(--soft); font-size: .95rem; }
+.part { margin-top: 5rem; padding-top: 2rem; border-top: 3px solid var(--ink); font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.lede { color: var(--soft); max-width: 46rem; margin-bottom: 2rem; }
+pre code { white-space: pre; }

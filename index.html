@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>okicks: projects</title>
-<meta name="description" content="Source patches for Firefox, KWin, Mesa and VLC, a set of PCs built from source every night, and the system that lets AI agents help run it.">
-<meta property="og:title" content="okicks: when something breaks, I patch the source">
-<meta property="og:description" content="Patches for Firefox, KWin, Mesa and VLC, PCs built from source every night, and AI agents with guard rails.">
+<title>okicks: automation engineer</title>
+<meta name="description" content="252 hand-written automation tools that run PC setup and remote repair for a hospital network, plus source patches for Firefox, Mesa and KWin and a Linux fleet run with AI agents.">
+<meta property="og:title" content="okicks: I automate the work nobody has time for">
+<meta property="og:description" content="252 hand-written tools for a hospital network, source patches for Firefox, Mesa and KWin, and a Linux fleet run with AI agents.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://okicks.github.io/">
-<meta property="og:image" content="https://okicks.github.io/assets/og.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
@@ -18,21 +17,97 @@
 <body>
 <header class="wrap">
   <a href="#top">okicks</a>
-  <nav aria-label="Projects">
-    <a href="#patches">Patches</a>
-    <a href="#fleet">PCs from source</a>
+  <nav aria-label="Sections">
+    <a href="#work">Hospital automation</a>
+    <a href="#rewrite">Before and after</a>
+    <a href="#results">Results</a>
+    <a href="#patches">Source patches</a>
+    <a href="#fleet">Linux fleet</a>
     <a href="#agents">AI agents</a>
-    <a href="#network">Network</a>
-    <a href="#research">Market study</a>
     <a href="#apps">Apps</a>
   </nav>
 </header>
 
 <main id="top" class="wrap">
   <div class="hero">
-    <h1>When something breaks, I patch the source.</h1>
-    <p>I run Linux on my own PCs, servers and routers. This is what I have built to keep them fast, repair the programs they depend on, and let AI agents help without breaking anything.</p>
+    <h1>I automate the work nobody has time for.</h1>
+    <p>By day I keep two hospital campuses running, and I hand-wrote the automation library that four regional support teams now use. At home I patch Firefox, Mesa and KWin at the source and lead a team of AI coding agents that runs my Linux PCs, servers and routers.</p>
   </div>
+
+  <dl class="stats">
+    <div><dt>252</dt><dd>automation tools written by hand, 22,438 lines</dd></div>
+    <div><dt>300+ → under 50</dt><dd>open tickets, in my first six months</dd></div>
+    <div><dt>4 teams</dt><dd>across a hospital network run my tools</dd></div>
+    <div><dt>1st</dt><dd>contractor to win the hospital&#39;s staff award</dd></div>
+  </dl>
+
+  <section id="work">
+    <h2>One run turns a blank PC into a finished one</h2>
+    <p>A new hospital PC used to need a long checklist, and steps were skipped. I wrote one tool that does the whole list by itself, on every model we own. A technician starts it and walks away. Employer details are removed here; the techniques are real.</p>
+    <ol class="steps">
+      <li><h3>Protect itself</h3><p>It checks the file server, copies itself to the local disk and restarts from there, so a network drop cannot stop it halfway.</p></li>
+      <li><h3>Identify</h3><p>It reads the maker and the case type, then takes the right path for a desktop, a laptop, a 2-in-1 or a tablet.</p></li>
+      <li><h3>Set the firmware</h3><p>It resets the BIOS and applies our settings from inside Windows, on HP and Lenovo, with the BIOS password decrypted only at run time.</p></li>
+      <li><h3>Join management</h3><p>It fires 14 client actions so the PC pulls its policies now instead of hours later.</p></li>
+      <li><h3>Install by role</h3><p>It reads the PC&#39;s directory group. A shared kiosk loses Office and gets web Teams. A laptop gets the VPN. A desktop does not.</p></li>
+      <li><h3>Update and clean up</h3><p>It runs the maker&#39;s driver, firmware and BIOS updates silently, waits for them, restarts the PC and deletes itself.</p></li>
+    </ol>
+    <div class="code">
+      <div>
+        <h3>Talking to the management client directly</h3>
+      <p>Instead of clicking through a control panel, the tools call the management client&#39;s own interface. The same call works on the PC in front of you or on one across the campus.</p>
+      </div>
+      <pre tabindex="0" aria-label="Example from a remote tool"><code><span class="a">:: ask a remote PC to re-evaluate its policies, without a desk visit</span><span>powershell -NoProfile -Command "$o = New-CimSessionOption -Protocol Dcom;</span><span>  $s = New-CimSession -ComputerName %tag% -SessionOption $o;</span><span>  Invoke-CimMethod -CimSession $s -Namespace root\ccm</span><span>    -ClassName SMS_Client</span><span>    -MethodName TriggerSchedule</span><span>    -Arguments @{sScheduleID='{00000000-0000-0000-0000-000000000021}'}"</span></code></pre>
+    </div>
+  </section>
+
+  <section id="remote">
+    <h2>Repairs without walking to the PC</h2>
+    <p>Two campuses and one on-site engineer means every avoided walk matters. Each tool asks for a PC&#39;s tag, checks that it is online, and does the job from my desk.</p>
+    <div class="cols">
+      <div><h3>A full report in one step</h3><p>Type, system version, last restart, memory, disk space, who is signed in, printers, installed programs and running processes of a remote PC, written to one text file.</p></div>
+      <div><h3>Software Center repair</h3><p>Resets the management client remotely and watches its log until it reports success. For a broken client, a second tool restarts the PC, removes the client and its certificates, reinstalls it and removes itself.</p></div>
+      <div><h3>A framework for scheduled jobs</h3><p>One folder holds a script and a task. Install and uninstall tools find the files by themselves and place them on any PC. It runs nightly restarts, low-disk log cleanup on payment terminals and status boards that open at startup.</p></div>
+      <div><h3>Finding a lost PC</h3><p>When a PC is on the network but nobody knows where it is, a job on it asks whoever is there to call IT. It starts as a message, then beeps, then beeps longer, until someone calls.</p></div>
+      <div><h3>Moving a person to a new PC</h3><p>A multithreaded copy moves a user&#39;s files, browser data and app settings between two PCs over the network, shows a live log, and skips the folders that break a profile.</p></div>
+      <div><h3>One uninstaller for everything</h3><p>Give it part of a program&#39;s name. It searches three registry locations, prefers the quiet uninstall command, and works out the right silent switch for four kinds of installer.</p></div>
+    </div>
+  </section>
+
+  <section id="hardware">
+    <h2>Hardware problems solved in code</h2>
+    <ul class="fixes">
+      <li><h3>Signature pads</h3><p>After a driver reinstall the pad landed on the wrong serial port, and the clinical program only looks at one port.</p><p>My tool moves the port in the registry and also rewrites the system&#39;s bitmap of used ports, bit by bit, so Windows agrees. Then it rescans the device.</p></li>
+      <li><h3>Boot media</h3><p>New laptops hit a blue screen or had no network when started from our imaging stick.</p><p>A tool mounts every image inside the boot and install files, adds storage, touchpad and dock drivers, and saves them. Another builds an ISO that boots on old and new firmware.</p></li>
+      <li><h3>USB sticks</h3><p>Making a boot stick by hand risks wiping the wrong disk.</p><p>The tool lists the disks, asks for the number, shows the choice, asks again, cleans the label you type and writes its own partitioning script.</p></li>
+      <li><h3>Firmware settings</h3><p>Changing one BIOS setting meant a restart and a walk through setup menus.</p><p>25 small tools each change one setting from inside Windows: power after an outage, boot order, wake on lid, wireless lock.</p></li>
+      <li><h3>Scanners</h3><p>Reinstalling a document scanner driver took four uninstalls and prompted the user to restart in the middle.</p><p>One tool stops the scanner programs, holds off the restart prompt, removes all four parts, reinstalls and restores the scan profiles. A second version runs from a stick with no network.</p></li>
+    </ul>
+  </section>
+
+  <section id="rewrite">
+    <h2>What I inherited, and what I left</h2>
+    <p>I kept the original scripts next to my rewrites, so the difference can be read line by line.</p>
+    <ul class="fixes">
+      <li><h3>Waiting</h3><p>The old repair script slept for 150 seconds and hoped the uninstall had finished.</p><p>Mine watches the process until it ends, counts retries on folders that will not delete, and tells the technician when something is stuck.</p></li>
+      <li><h3>Passwords</h3><p>Old scripts held a shared account password in plain text.</p><p>Mine keep it encrypted and decrypt it only while the tool runs.</p></li>
+      <li><h3>A retired tool</h3><p>Everything was built on WMIC, which Microsoft is removing from Windows.</p><p>I ported 15 tools to CIM and PowerShell before it broke anything, and kept the old versions for reference.</p></li>
+      <li><h3>Where it lives</h3><p>Scripts were copied from one technician&#39;s PC.</p><p>One shared library. Each tool asks for admin rights by itself, checks the network, runs from the local disk and removes itself when done.</p></li>
+    </ul>
+  </section>
+
+  <section id="results">
+    <h2>What it added up to</h2>
+    <div class="cols">
+      <div><h3>A backlog cleared</h3><p>I started with more than 300 open tickets. Six months later there were fewer than 50, because I fixed causes instead of closing symptoms.</p></div>
+      <div><h3>Two campuses, one engineer</h3><p>Sole on-site support for two hospital campuses, including a surgical hospital with computer-integrated operating rooms and robotic surgery, through a record day of 63 surgeries.</p></div>
+      <div><h3>The last stop on site</h3><p>The server, network and management teams call me when a problem needs hands and judgment in the building. I train new technicians and wrote 12 step-by-step guides.</p></div>
+      <div><h3>Recognised for it</h3><p>First contractor to win the hospital&#39;s staff award. Praised by the division&#39;s president, and thanked in writing by 11 clinicians, managers and staff in one year.</p></div>
+    </div>
+  </section>
+
+  <h2 class="part" id="home">On my own time</h2>
+  <p class="lede">I run Linux on my own PCs, servers and routers. When a program I depend on breaks, I patch its source.</p>
 
   <div class="demo">
     <div class="panes">
@@ -50,6 +125,7 @@
       <button id="toggle" type="button">Pause</button>
     </div>
   </div>
+
 
   <section id="patches">
     <h2>Patches for programs everyone uses</h2>
@@ -110,6 +186,16 @@
     </div>
   </section>
 
+  <section id="apps">
+    <h2>Apps and smaller tools</h2>
+    <div class="cols">
+      <div><h3>Inventory system</h3><p>Stock tracking across several sites, with barcode scanning, three levels of access and a history of every change. It also writes a spreadsheet copy to use during an outage. Flutter and ASP.NET Core.</p></div>
+      <div><h3>Discord link bot</h3><p>Replies to social media links with a version that shows a proper preview. It checks what Discord displays and tries another service if the preview is missing. Python.</p></div>
+      <div><h3>Stream volume for Firefox</h3><p>An extension that remembers the volume for each streamer on Twitch, Kick and YouTube Live, and puts it back when the site changes it.</p></div>
+      <div><h3>Where I started</h3><p>Between 2019 and 2020 I built full web apps in C#, ASP.NET, TypeScript and Angular, including a food ordering site and a note-taking app.</p></div>
+    </div>
+  </section>
+
   <section id="research">
     <h2>I tried to beat the market. I didn't.</h2>
     <div class="study">
@@ -125,20 +211,10 @@
       </dl>
     </div>
   </section>
-
-  <section id="apps">
-    <h2>Apps and smaller tools</h2>
-    <div class="cols">
-      <div><h3>Inventory system</h3><p>Stock tracking across several sites, with barcode scanning, three levels of access and a history of every change. It also writes a spreadsheet copy to use during an outage. Flutter and ASP.NET Core.</p></div>
-      <div><h3>Discord link bot</h3><p>Replies to social media links with a version that shows a proper preview. It checks what Discord displays and tries another service if the preview is missing. Python.</p></div>
-      <div><h3>Stream volume for Firefox</h3><p>An extension that remembers the volume for each streamer on Twitch, Kick and YouTube Live, and puts it back when the site changes it.</p></div>
-      <div><h3>Where I started</h3><p>Between 2019 and 2020 I built full web apps in C#, ASP.NET, TypeScript and Angular, including a food ordering site and a note-taking app.</p></div>
-    </div>
-  </section>
 </main>
 
 <footer class="wrap">
-  <p>Most of this code is private because it describes my home. The rest of my profile is on <a href="https://github.com/okicks">GitHub</a>.</p>
+  <p>Work code belongs to my employer and home code describes my house, so neither is public. I am glad to walk through any of it. The rest of my profile is on <a href="https://github.com/okicks">GitHub</a>.</p>
 </footer>
 <script type="module" src="assets/demo.js"></script>
 </body>
